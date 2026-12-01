@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-01
+
+### Changed
+
+- Rehearsal release on the fork, with no changes since 0.8.0. It checks that a newer minor release moves `latest`, and that a later patch to 0.8 leaves it here.
+
 ## [0.8.0] - 2026-12-01
 
 ### TL;DR
@@ -183,7 +189,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The Portal Backend doesn't validate request bodies against `cmd/pb/openapi.yaml`. Send valid input, and when approving a submission, set `status` to exactly `approved`. ([#776](https://github.com/openndx/openndx-core/issues/776))
 - A member that can update its own submission can approve it, since there is no separate reviewer scope ([Submission approval](https://github.com/openndx/openndx-core/blob/v0.8.0-rc.1/cmd/pb/AUTHORIZATION.md#submission-approval)). Grant the submission write scopes only to members you trust to approve their own.
 
-[Unreleased]: https://github.com/openndx/openndx-core/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/openndx/openndx-core/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/openndx/openndx-core/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/openndx/openndx-core/compare/v0.7.0...v0.8.0
 [0.8.0-rc.2]: https://github.com/openndx/openndx-core/compare/v0.8.0-rc.1...v0.8.0-rc.2
 [0.8.0-rc.1]: https://github.com/openndx/openndx-core/compare/v0.7.0...v0.8.0-rc.1
