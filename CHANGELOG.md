@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-01
+
+### Fixed
+
+- Negative check.
+
 ## [0.8.0] - 2026-12-01
 
 ### TL;DR
