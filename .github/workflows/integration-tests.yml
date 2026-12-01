@@ -24,7 +24,7 @@ on:
       - ".github/workflows/integration-tests.yml"
   # Run on pull requests to main or int-test-fail-paths
   pull_request:
-    branches: [main, int-test-fail-paths]
+    branches: [main, "release/**", int-test-fail-paths]
     paths:
       - "tests/integration/**"
       - "cmd/pdp/**"

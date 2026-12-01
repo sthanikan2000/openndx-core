@@ -233,7 +233,7 @@ The header is written in the comment syntax of the file's type, for example `//`
 
 ## Branches and Commits
 
-Name your branch `<type>/<issue#>-<slug>`, using one of the commit types below and the number of the issue that the branch addresses. For example: `fix/501-validate-trace-id` or `docs/780-consolidate-contributing`.
+Name your branch `<type>/<issue#>-<slug>`, using one of the commit types below and the number of the issue that the branch addresses. For example: `fix/501-validate-trace-id` or `docs/780-consolidate-contributing`. A release pull request's branch is the exception: it is `chore/release-vX.Y.Z` (see the [Release Guide](docs/RELEASE.md)).
 
 Commit titles and pull request titles follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification:
 
@@ -266,8 +266,11 @@ When you open the pull request:
 - Give it a title in the [commit format](#branches-and-commits).
 - Fill in the [pull request template](.github/pull_request_template.md), which GitHub adds to the description when you open the pull request in the browser. Keep every section. Where a section does not apply, say so, for example: "Not applicable; no UI changes."
 - Under Related Issues, use `Closes #<n>` or `Fixes #<n>` to close the issue when the pull request is merged, or `Related to #<n>` to link it without closing it.
+- Under Deployment Notes, say what someone who runs OpenNDX must do because of the change, such as setting a new or renamed configuration key, updating a database schema or changing the identity provider, or say that there is nothing. The release's `CHANGELOG.md` section is written from these notes, so leave `CHANGELOG.md` alone: only a release pull request changes it.
 
 ### Checks
+
+Pull requests into `main` and into the maintenance branches that patch releases come from (`release/X.Y.x`) run the same checks.
 
 Each component's validate workflow runs when a pull request changes that component's files, as defined by the `paths` filters in `.github/workflows/*-validate.yml`.
 
@@ -280,6 +283,8 @@ The integration tests run when a pull request changes the Orchestration Engine, 
 The Docs CI workflow runs `make mdlint`, `make linkcheck` and `make prose` when a pull request changes a Markdown file or a docs check setting. The prose check lists Vale's findings without failing; add a word it doesn't know to [`.github/styles/config/vocabularies/OpenNDX/accept.txt`](.github/styles/config/vocabularies/OpenNDX/accept.txt).
 
 A TruffleHog secret scan and the [license header check](#license-headers) run on every pull request, and CodeRabbit, an automated reviewer, also comments on pull requests.
+
+The Version Check workflow also runs on every pull request. A pull request that changes `version.txt` is a release pull request, and its **Release version** check runs the checks that the release makes (see the [Release Guide](docs/RELEASE.md)). Any other pull request passes at once, unless it changes `CHANGELOG.md`, which only a release pull request may change.
 
 ### Review and Merge
 
@@ -307,4 +312,4 @@ If you have a question, or would like to discuss an idea before opening an issue
 
 ## Recognition
 
-The release notes for each version credit the author of every pull request that it includes. Thank you for helping to make OpenNDX Core better.
+The release notes for each version credit the author of every pull request they list. Thank you for helping to make OpenNDX Core better.

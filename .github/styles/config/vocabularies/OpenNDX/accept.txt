@@ -4,7 +4,7 @@
 (?i)authn
 (?i)authz
 (?i)backend
-(?i)backported
+(?i)backport(ed|s)?
 (?i)boolean
 (?i)camelCase
 (?i)canonicalized
@@ -13,6 +13,7 @@
 (?i)cmd
 (?i)compose
 (?i)configs?
+(?i)deployers?
 (?i)dev
 (?i)Dockerfiles?
 (?i)DTOs

@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-OpenNDX is before version 1.0. Security fixes are made on `main` and released in the next version. Earlier releases don't receive backported fixes.
+OpenNDX is before version 1.0. Security fixes are made on `main` and released in the next version. A fix can also be backported to the latest release, in a patch release. Earlier releases don't receive backported fixes.
 
 | Version                                                                       | Supported |
 | ----------------------------------------------------------------------------- | --------- |
