@@ -377,7 +377,10 @@ jobs:
             IMAGE=$(basename "$FILE" .txt)
             DIGEST=$(tr -d '[:space:]' < "$FILE")
             REF="${REGISTRY}/${OWNER}/${IMAGE}"
-            if EXISTING=$(docker buildx imagetools inspect "${REF}:${VERSION}" --format '{{json .Manifest}}' 2> "$RUNNER_TEMP/inspect.err" | jq -r .digest); then
+            # Inspected on its own, not piped: a run step without `shell:` has no
+            # pipefail, so a failed inspect would read as an empty digest.
+            if MANIFEST=$(docker buildx imagetools inspect "${REF}:${VERSION}" --format '{{json .Manifest}}' 2> "$RUNNER_TEMP/inspect.err"); then
+              EXISTING=$(jq -r .digest <<< "$MANIFEST")
               if [ "$EXISTING" != "$DIGEST" ]; then
                 echo "::error::${REF}:${VERSION} is already published as ${EXISTING}, and a version tag never moves; this run built ${DIGEST}. Re-run only the failed jobs of the run that published it."
                 exit 1
